@@ -9,7 +9,8 @@ import { dirname } from "node:path";
 const ENTRY =
   "BTC closes 7 Dec at $43,848 on Binance. Monday's first ETF session after Friday's $528.4M IBIT outflow fades the weekend bounce by 38.2% of Sunday's $44,998-to-$41,988 range: $44,998-$1,150=$43,848.";
 
-const out = process.env.OUTPUT_PATH ?? "/output/entry.txt";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+const out = outDir ? `${outDir}/entry.txt` : (process.env.OUTPUT_PATH ?? "/output/entry.txt");
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, ENTRY, "utf8");
